@@ -60,7 +60,6 @@ class CrmPhonecall(models.Model):
         column2="tag_id",
     )
     partner_phone = fields.Char(string="Phone")
-    partner_mobile = fields.Char("Mobile")
     priority = fields.Selection(
         selection=[("0", "Low"), ("1", "Normal"), ("2", "High")],
         default="1",
@@ -77,7 +76,6 @@ class CrmPhonecall(models.Model):
         """Contact number details should be change based on partner."""
         if self.partner_id:
             self.partner_phone = self.partner_id.phone
-            self.partner_mobile = self.partner_id.mobile
 
     @api.onchange("opportunity_id")
     def _onchange_opportunity_id(self):
@@ -85,7 +83,6 @@ class CrmPhonecall(models.Model):
         if self.opportunity_id:
             self.team_id = self.opportunity_id.team_id.id
             self.partner_phone = self.opportunity_id.phone
-            self.partner_mobile = self.opportunity_id.mobile
             self.partner_id = self.opportunity_id.partner_id.id
             self.tag_ids = self.opportunity_id.tag_ids.ids
 
@@ -123,7 +120,6 @@ class CrmPhonecall(models.Model):
             "team_id": vals.get("team_id") or self.team_id.id,
             "partner_id": self.partner_id.id,
             "partner_phone": self.partner_phone,
-            "partner_mobile": self.partner_mobile,
             "priority": self.priority,
             "opportunity_id": self.opportunity_id.id,
             "campaign_id": self.campaign_id.id,
@@ -198,7 +194,6 @@ class CrmPhonecall(models.Model):
             "name": self.name,
             "partner_id": self.partner_id.id,
             "phone": self.partner_phone or self.partner_id.phone,
-            "mobile": self.partner_mobile or self.partner_id.mobile,
             "email_from": self.partner_id.email,
             "team_id": self.team_id.id,
             "description": self.description,

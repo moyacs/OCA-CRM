@@ -28,7 +28,7 @@
         <field name="name">By Sales Team</field>
         <field name="model_id">crm.phonecall.report</field>
         <field name="domain">[('state','=','done')]</field>
-        <field eval="False" name="user_id" />
+        <field name="user_ids" eval="False" />
         <field name="context">
             {'group_by': ['team_id'], 'pivot_measures': ['nbr_cases', 'duration']}
         </field>
@@ -37,7 +37,7 @@
         <field name="name">Delay To Close</field>
         <field name="model_id">crm.phonecall.report</field>
         <field name="domain">[('state','=','done')]</field>
-        <field eval="False" name="user_id" />
+        <field name="user_ids" eval="False" />
         <field name="context">
             {'group_by': ['team_id'], 'pivot_measures': ['delay_close']}
         </field>
@@ -46,7 +46,7 @@
         <field name="name">Phone Calls To Do</field>
         <field name="model_id">crm.phonecall.report</field>
         <field name="domain">[('state','in',('draft','open'))]</field>
-        <field eval="False" name="user_id" />
+        <field name="user_ids" eval="False" />
         <field name="context">
             {'group_by': ['team_id'], 'pivot_measures': ['nbr_cases']}
         </field>
@@ -97,7 +97,7 @@
                     string="Sales Team"
                 />
                 <field name="user_id" string="Salesperson" />
-                <group expand="0" string="Extended Filters...">
+                <group>
                     <field
                         filter_domain="[('partner_id','child_of',self)]"
                         name="partner_id"
@@ -106,7 +106,7 @@
                     <field name="opening_date" />
                     <field name="date_closed" />
                 </group>
-                <group expand="1" string="Group By">
+                <group>
                     <filter
                         context="{'group_by':'user_id'}"
                         name="Salesperson"
@@ -148,7 +148,7 @@
         <field name="name">Phone Calls Analysis</field>
         <field name="res_model">crm.phonecall.report</field>
         <field name="view_mode">pivot,graph</field>
-        <field name="context">{'search_default_team_id': active_id}</field>
+        <field name="context">{'search_default_team_id': id}</field>
     </record>
     <menuitem
         action="crm_phonecall_report_action"

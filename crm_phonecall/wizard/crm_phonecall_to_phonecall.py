@@ -47,7 +47,7 @@ class CrmPhonecall2phonecall(models.TransientModel):
     def action_schedule(self):
         """Schedule a phonecall."""
         phonecall_obj = self.env["crm.phonecall"]
-        phonecalls = phonecall_obj.browse(self._context.get("active_ids", []))
+        phonecalls = phonecall_obj.browse(self.env.context.get("active_ids", []))
         vals = self.get_vals_action_schedule()
         new_phonecalls = phonecalls.schedule_another_phonecall(
             vals, return_recordset=True
