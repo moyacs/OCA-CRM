@@ -119,12 +119,13 @@
                     domain="[('user_id','=', False)]"
                     help="Unassigned Claims"
                 />
-                <field
-                    name="partner_id"
-                    filter_domain="[('partner_id','child_of',self)]"
+                <filter
+                    string="Partner (including children)"
+                    name="partner_child"
+                    domain="[('partner_id','child_of', partner_id)]"
                 />
                 <field name="user_id" />
-                <group expand="0" name="claims" string="Group By">
+                <group>
                     <filter
                         string="Partner"
                         name="partner"
