@@ -5,14 +5,13 @@ from datetime import timedelta
 
 from dateutil.relativedelta import relativedelta
 
-from odoo import Command, fields
+from odoo import fields
 from odoo.exceptions import ValidationError
+from odoo.tests import common
 from odoo.tools import mute_logger
 
-from odoo.addons.base.tests.common import BaseCommon
 
-
-class TestCrmSalespersonPlannerVisitBase(BaseCommon):
+class TestCrmSalespersonPlannerVisitBase(common.TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -219,7 +218,7 @@ class TestCrmSalespersonPlannerVisit(TestCrmSalespersonPlannerVisitBase):
             visit.action_done()
 
 
-class TestResPartner(BaseCommon):
+class TestResPartner(common.TransactionCase):
     def test_action_view_salesperson_planner_visit(self):
         partner = self.env["res.partner"].create(
             {"name": "Test Partner", "is_company": True}
@@ -234,7 +233,7 @@ class TestResPartner(BaseCommon):
         self.assertIn("pivot", action["view_mode"])
 
 
-class TestCalendarEvent(BaseCommon):
+class TestCalendarEvent(common.TransactionCase):
     def test_write_user_id(self):
         event = self.env["calendar.event"].create({"name": "Test Event"})
 
@@ -246,22 +245,22 @@ class TestCalendarEvent(BaseCommon):
         self.assertEqual(values["user_id"], 1)
 
 
-class TestCrmSalespersonPlannerVisitTemplate(BaseCommon):
+class TestCrmSalespersonPlannerVisitTemplate(common.TransactionCase):
     def test_partner_ids_constraint(self):
         template = self.env["crm.salesperson.planner.visit.template"].create(
             {
                 "name": "Test Visit Template",
-                "partner_ids": [Command.create({"name": "Customer 1"})],
+                "partner_ids": [(0, 0, {"name": "Customer 1"})],
             }
         )
 
         with self.assertRaises(ValidationError) as context:
             template.partner_ids = [
-                Command.create({"name": "Customer 2"}),
-                Command.create({"name": "Customer 3"}),
+                (0, 0, {"name": "Customer 2"}),
+                (0, 0, {"name": "Customer 3"}),
             ]
 
-        error_msg = self.env._("Only one customer is allowed")
+        error_msg = "Only one customer is allowed"
         self.assertEqual(str(context.exception), error_msg)
 
     def test_action_view_salesperson_planner_visit(self):
@@ -310,7 +309,7 @@ class TestCrmSalespersonPlannerVisitTemplate(BaseCommon):
         self.assertEqual(template.state, "draft")
 
 
-class TestCrmSalespersonPlannerVisitTemplateCreate(BaseCommon):
+class TestCrmSalespersonPlannerVisitTemplateCreate(common.TransactionCase):
     def test_default_date_to(self):
         wizard = self.env["crm.salesperson.planner.visit.template.create"].create({})
 
